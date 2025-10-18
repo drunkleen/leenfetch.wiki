@@ -1,77 +1,77 @@
 # LeenFetch Documentation
 
 ## Table of Contents
-- [Overview](#overview)
-- [Quick Start](#quick-start)
-- [Features](#features)
-- [Architecture](#architecture)
-- [Installation](#installation)
-  - [From crates.io (Recommended)](#from-cratesio-recommended)
-  - [Build from Source](#build-from-source)
-  - [Binary Releases](#binary-releases)
-  - [Shell Completions](#shell-completions)
-- [Configuration](#configuration)
-  - [Configuration Files Overview](#configuration-files-overview)
-  - [flags.ron](#flagsron)
-  - [toggles.ron](#togglesron)
-  - [print_layout.ron](#print_layoutron)
-- [Reloading Configs](#reloading-configs)
-- [Information Blocks](#information-blocks)
-  - [ASCII Art Block](#ascii-art-block)
-  - [Titles](#titles)
-  - [Operating System & Distribution](#operating-system--distribution)
-  - [Hardware Model](#hardware-model)
-  - [Uptime](#uptime)
-  - [Package Managers](#package-managers)
-  - [Shell](#shell)
-  - [Window Manager](#window-manager)
-  - [Desktop Environment](#desktop-environment)
-  - [WM Theme](#wm-theme)
-  - [Kernel](#kernel)
-  - [CPU](#cpu)
-  - [GPU](#gpu)
-  - [Memory](#memory)
-  - [Disk Usage](#disk-usage)
-  - [Resolution](#resolution)
-  - [Theme](#theme)
-  - [Battery](#battery)
-  - [Now Playing](#now-playing)
-  - [Terminal Color Swatch](#terminal-color-swatch)
-- [ASCII Art & Colors](#ascii-art--colors)
-- [Usage](#usage)
-  - [Interactive Examples](#interactive-examples)
-  - [Command-Line Options](#command-line-options)
-  - [Exit Codes](#exit-codes)
-- [Customization](#customization)
-  - [Profiles & Version Control](#profiles--version-control)
-  - [Theming Recipes](#theming-recipes)
-- [Scripting & Automation](#scripting--automation)
-- [Performance & Diagnostics](#performance--diagnostics)
-- [Troubleshooting](#troubleshooting)
-- [Frequently Asked Questions](#frequently-asked-questions)
-- [Contributing](#contributing)
-- [Support](#support)
-- [License](#license)
-- [Inspiration](#inspiration)
-- [Appendix](#appendix)
-  - [Default Layout Example](#default-layout-example)
-  - [Color Index Reference](#color-index-reference)
-  - [Glossary](#glossary)
+- [LeenFetch Documentation](#leenfetch-documentation)
+  - [Table of Contents](#table-of-contents)
+  - [Overview](#overview)
+  - [Quick Start](#quick-start)
+  - [Features](#features)
+  - [Architecture](#architecture)
+  - [Installation](#installation)
+    - [From crates.io (Recommended)](#from-cratesio-recommended)
+    - [Build from Source](#build-from-source)
+    - [Binary Releases](#binary-releases)
+    - [Shell Completions](#shell-completions)
+  - [Configuration](#configuration)
+    - [Configuration Overview](#configuration-overview)
+    - [flags section](#flags-section)
+    - [modules array](#modules-array)
+    - [Reloading Configs](#reloading-configs)
+  - [Information Blocks](#information-blocks)
+    - [ASCII Art Block](#ascii-art-block)
+    - [Titles](#titles)
+    - [Operating System \& Distribution](#operating-system--distribution)
+    - [Hardware Model](#hardware-model)
+    - [Uptime](#uptime)
+    - [Package Managers](#package-managers)
+    - [Shell](#shell)
+    - [Window Manager](#window-manager)
+    - [Desktop Environment](#desktop-environment)
+    - [Kernel](#kernel)
+    - [CPU](#cpu)
+    - [GPU](#gpu)
+    - [Memory](#memory)
+    - [Disk Usage](#disk-usage)
+    - [Resolution](#resolution)
+    - [Theme](#theme)
+    - [Battery](#battery)
+    - [Now Playing](#now-playing)
+    - [Terminal Color Swatch](#terminal-color-swatch)
+  - [ASCII Art \& Colors](#ascii-art--colors)
+  - [Usage](#usage)
+    - [Interactive Examples](#interactive-examples)
+    - [Command-Line Options](#command-line-options)
+    - [Exit Codes](#exit-codes)
+  - [Customization](#customization)
+    - [Profiles \& Version Control](#profiles--version-control)
+    - [Theming Recipes](#theming-recipes)
+  - [Scripting \& Automation](#scripting--automation)
+  - [Performance \& Diagnostics](#performance--diagnostics)
+  - [Troubleshooting](#troubleshooting)
+  - [Frequently Asked Questions](#frequently-asked-questions)
+  - [Contributing](#contributing)
+  - [Support](#support)
+  - [License](#license)
+  - [Inspiration](#inspiration)
+  - [Appendix](#appendix)
+    - [Default Modules Example](#default-modules-example)
+    - [Color Index Reference](#color-index-reference)
+    - [Glossary](#glossary)
 
 ---
 
 ## Overview
 
-**LeenFetch** is a fast, minimal, and highly customizable system information tool written in Rust. It is designed as a modern alternative to Neofetch, providing beautiful, colorized terminal output and deep configuration for power users. Every element that LeenFetch prints can be toggled, reordered, and restyled without touching the source code. Users who love to tinker get full control, while sane defaults make the first run delightful.
+**LeenFetch** is a fast, minimal, and highly customizable system information tool written in Rust. It is designed as a modern alternative to Neofetch, providing beautiful, colorized terminal output and deep configuration for power users. Every element that LeenFetch prints can be reordered and restyled without touching the source code. Users who love to tinker get full control, while sane defaults make the first run delightful.
 
 ---
 
 ## Quick Start
 
 1. Install LeenFetch via `cargo install leenfetch`.
-2. Run `leenfetch` to generate the default configuration files.
-3. Open the configs in `~/.config/leenfetch/` (Linux) or `C:\Users\<you>\AppData\Roaming\leenfetch\` (Windows).
-4. Tweak `flags.ron`, `toggles.ron`, or `print_layout.ron`, then re-run `leenfetch` to see your changes instantly.
+2. Run `leenfetch` to generate the default configuration file.
+3. Open `config.jsonc` in `~/.config/leenfetch/` (Linux) or `C:\Users\<you>\AppData\Roaming\leenfetch\` (Windows).
+4. Edit the `flags` or `modules` sections, then re-run `leenfetch` to see your changes instantly.
 
 ---
 
@@ -81,7 +81,7 @@
 - Fully customizable output layout, labels, and color palette.
 - Rich ASCII art support with distro detection and custom artwork.
 - Tracks packages, shell, GPU, DE/WM, theme, and more per platform.
-- Commented configuration files in human-readable RON format.
+- Commented configuration file shipped in human-readable JSONC format.
 - Works on Linux and Windows with feature-aware fallbacks (macOS in progress).
 - Plays nicely in scripts, status bars, and login shells.
 
@@ -92,7 +92,6 @@
 LeenFetch separates data gathering from rendering:
 - **Collectors** probe the system for raw information (CPU, GPU, packages, etc.).
 - **Flags** control how the collected data is transformed or formatted.
-- **Toggles** decide which blocks reach the renderer.
 - **Layout** orders and labels the final output, stitching in ASCII art and colors.
 
 Collectors rely on platform-specific backends where necessary. When a value cannot be fetched on the current platform, LeenFetch falls back to safe defaults or hides the block entirely if configured to do so. This design keeps runtime fast and makes new modules easy to add.
@@ -153,24 +152,23 @@ LeenFetch does not ship completions by default. You can still leverage your shel
 
 ## Configuration
 
-LeenFetch loads configuration from user-writable directories and regenerates missing files with safe defaults. All configuration files use [RON](https://github.com/ron-rs/ron), a human-friendly superset of JSON that supports comments.
+LeenFetch stores its settings in a single JSON-with-comments file so you get structured data and helpful inline guidance.
 
-- **Linux:** `~/.config/leenfetch/`
-- **Windows:** `C:\Users\<username>\AppData\Roaming\leenfetch\`
+- **Linux:** `~/.config/leenfetch/config.jsonc`
+- **Windows:** `C:\Users\<username>\AppData\Roaming\leenfetch\config.jsonc`
 
-### Configuration Files Overview
+### Configuration Overview
 
-| File | Purpose | Typical Changes |
-| ---- | ------- | ---------------- |
-| `flags.ron` | Formatting, measurement units, ASCII art preferences | Switch palettes, change CPU display detail, adjust disk layout |
-| `toggles.ron` | On/off switches for each information block | Hide GPU, disable battery on desktops, turn on now playing |
-| `print_layout.ron` | Ordering and labeling of blocks | Reorder sections, customize labels, duplicate blocks for advanced layouts |
+| Section | Purpose | Typical Changes |
+| ------- | ------- | ---------------- |
+| `flags` | Formatting, measurement units, ASCII art preferences | Switch palettes, change CPU display detail, adjust disk layout |
+| `modules` (`layout`) | Ordering, separators, and custom rows | Reorder modules, add headings, insert breaks |
 
-All files are heavily commented. Lines beginning with `//` explain every option and are ignored by the parser.
+The file is authored in JSONC, which is JSON plus `//` comments. Every default entry includes a brief explanation right in the file.
 
-### flags.ron
+### flags section
 
-`flags.ron` tunes how each block of information is displayed. Each key has a descriptive comment explaining valid values. Highlights include:
+The `flags` object tunes how each block of information is displayed. Each key has a descriptive comment explaining valid values. Highlights include:
 
 - **ascii_distro**: `"auto"` detects the current distro or accepts a specific name (e.g., `"arch"`, `"ubuntu"`).
 - **ascii_colors**: Use `"distro"` for defaults or provide a comma-separated list such as `"1,2,4,5"`.
@@ -178,7 +176,7 @@ All files are heavily commented. Lines beginning with `//` explain every option 
 - **battery_display**: Choose `off`, `bar`, `infobar`, or `barinfo` to control battery appearance.
 - **color_blocks**: Characters used for the color bar (e.g., `███` or `###`).
 - **cpu_brand / cpu_cores / cpu_frequency / cpu_speed**: Boolean flags to display respective CPU details.
-- **cpu_temp**: Choose `'C'` or `'F'` for temperature units.
+- **cpu_temp**: Choose `"C"` or `"F"` for temperature units.
 - **cpu_show_temp**: Toggle temperature visibility without losing other CPU info.
 - **de_version**: Show or hide desktop environment version numbers.
 - **distro_display**: Granularity of OS info. Options include `name`, `name_version`, `name_arch`, `name_model`, `name_model_version`, `name_model_arch`, `name_model_version_arch`.
@@ -190,51 +188,63 @@ All files are heavily commented. Lines beginning with `//` explain every option 
 - **refresh_rate**: Enable detection of display refresh rates (supported on select setups).
 - **shell_path** / **shell_version**: Control whether LeenFetch prints the full shell path or version.
 - **uptime_shorthand**: Choose `full`, `tiny`, or `seconds` based on your preferred format.
+- **os_age_shorthand**: Match `uptime_shorthand` but for the dedicated OS install age module.
 
 Most options are purely visual. If a certain value is unsupported on your system, LeenFetch gracefully falls back to the closest available presentation.
 
-### toggles.ron
-
-This file controls which blocks appear in the final output. Every option maps directly to a collector and layout field.
-
-- **show_titles**: User and host banner.
-- **show_os** / **show_distro**: Base OS and distro details.
-- **show_model**: Hardware device or chassis model.
-- **show_uptime**: Time since last boot.
-- **show_packages**: Package manager statistics.
-- **show_shell**: Shell name/path/version (respecting flags).
-- **show_wm** / **show_de** / **show_wm_theme**: Graphical session information.
-- **show_kernel**: Operating system kernel version.
-- **show_cpu** / **show_gpu** / **show_memory**: Hardware performance stats.
-- **show_song**: Currently playing track (if supported by your environment).
-- **show_resolution**: Active monitor resolutions and refresh rates (when available).
-- **show_theme**: GTK/Qt theme detection.
-- **show_disks**: Disk usage listing according to `disk_display` in `flags.ron`.
-- **show_battery**: Battery charge information for laptops and UPS-connected desktops.
-- **show_terminal_colors**: Color swatch block.
-
-Set any boolean to `false` to hide an entire block. This is ideal when scripting LeenFetch for minimal status outputs.
-
-### print_layout.ron
-
-`print_layout.ron` governs ordering and labeling. It is an array of objects with `label` and `field` keys. Example:
-
-```ron
-[
-    (label: "User", field: "titles"),
-    (label: "OS", field: "distro"),
-    (label: "Kernel", field: "kernel"),
-]
+```jsonc
+{
+  "flags": {
+    "ascii_distro": "auto",
+    "battery_display": "barinfo",
+    "shell_version": true
+  }
+}
 ```
 
-- **label**: Text printed before the block value. Set to `""` for no label.
-- **field**: Matches the collectors listed below under [Information Blocks](#information-blocks).
+
+```
+
+### logo section (optional)
+
+The `logo` object controls ASCII art. Use it to point to a file (`source`), adjust spacing (`padding`), or override palette indices (`color`).
+
+```jsonc
+{
+  "logo": {
+    "type": "file",
+    "source": "~/.config/leenfetch/branding/about.txt",
+    "padding": { "top": 2, "right": 6 }
+  }
+}
+```
+
+### modules array
+
+The `modules` array governs ordering, headings, and custom rows. Entries can be literal strings (use `"break"` for a blank spacer line) or objects describing a module.
+
+```jsonc
+{
+  "modules": [
+    "break",
+    { "type": "custom", "format": "== System ==" },
+    { "type": "titles", "key": "User" },
+    { "type": "distro", "key": "Distro" },
+    { "type": "cpu", "key": "CPU" },
+    { "type": "colors", "key": "" }
+  ]
+}
+```
+
+- **type**: Matches the collectors listed below under [Information Blocks](#information-blocks).
+- **key**: Optional label printed before the value. Leave empty (`""`) for no label.
+- **format**: When `type` is `custom`, print the supplied string as-is.
 - Duplicate entries are allowed if you want to emphasize a field in multiple places.
-- Remove entries to hide a block even if the toggle is enabled.
+- Remove entries to hide a block entirely, or insert `"break"` for spacing.
 
 ### Reloading Configs
 
-LeenFetch reads configuration at startup. When you update a `.ron` file:
+LeenFetch reads configuration at startup. When you update `config.jsonc`:
 1. Save your changes.
 2. Re-run `leenfetch` to apply them.
 3. If the output looks wrong, check the terminal for parse errors. LeenFetch prints helpful messages indicating which line failed to parse.
@@ -243,144 +253,124 @@ LeenFetch reads configuration at startup. When you update a `.ron` file:
 
 ## Information Blocks
 
-Each subsection below details the relationship between toggles, layout fields, relevant flags, and data sources. Use this as a cross-reference when building your perfect layout.
+Each entry in the `modules` array triggers a collector. The summaries below highlight the module name, which flags influence it, and any notable behavior so you can tailor layouts quickly.
 
 ### ASCII Art Block
-- **Toggle**: Controlled implicitly; remove the `ascii` field from `print_layout.ron` to hide it.
-- **Layout field**: `ascii`
+- **Module entry**: Implicit (renders alongside the `titles` module)
 - **Flags**: `ascii_distro`, `ascii_colors`, `custom_ascii_path`
 - **Data**: Distro-specific or custom ASCII artwork.
-- **Notes**: Pairs naturally with the `titles` block. If you prefer a text-only layout, delete or comment out the `ascii` entry in `print_layout.ron`.
+- **Notes**: Pair with `titles` for the classic banner look, or pipe input to override art on the fly.
 
 ### Titles
-- **Toggle**: `show_titles`
-- **Layout field**: `titles`
-- **Flags**: No dedicated flags; inherits ASCII palette when paired with `ascii`
-- **Data**: Current user and hostname
-- **Notes**: Ideal place to display ASCII art beside the main banner.
+- **Module entry**: `titles`
+- **Flags**: Inherits ASCII palette; no dedicated flags.
+- **Data**: Current user and hostname.
+- **Notes**: Commonly the first info row, aligning the banner with text output.
 
 ### Operating System & Distribution
-- **Toggle**: `show_os`, `show_distro`
-- **Layout fields**: `distro`
+- **Module entry**: `distro`
 - **Flags**: `distro_display`
 - **Data**: Distro name, version, architecture, and optionally hardware model depending on `distro_display`.
-- **Notes**: On Windows, shows edition and build number when available.
+- **Notes**: Windows reports edition and build when available.
 
 ### Hardware Model
-- **Toggle**: `show_model`
-- **Layout field**: `model`
-- **Flags**: `distro_display` can append model info to distro lines if you prefer a single block.
+- **Module entry**: `model`
+- **Flags**: None directly; `distro_display` can embed the same info in the distro row.
 - **Data**: Motherboard, laptop chassis, or device identifier.
-- **Notes**: Helpful for multi-device screenshots.
+- **Notes**: Useful for multi-device screenshots or inventory output.
+
+### OS Age
+- **Module entry**: `os_age`
+- **Flags**: `os_age_shorthand`
+- **Data**: Time since the current OS install or root filesystem creation.
+- **Notes**: Combine with `uptime` to show both install age and current session length.
 
 ### Uptime
-- **Toggle**: `show_uptime`
-- **Layout field**: `uptime`
+- **Module entry**: `uptime`
 - **Flags**: `uptime_shorthand`
 - **Data**: Time since the last boot using the best available system clock.
 - **Notes**: `tiny` formatting condenses the value for compact layouts.
 
 ### Package Managers
-- **Toggle**: `show_packages`
-- **Layout field**: `packages`
+- **Module entry**: `packages`
 - **Flags**: `package_managers`
 - **Data**: Package counts aggregated from supported managers on your platform. Unsupported managers are skipped silently.
 - **Notes**: `tiny` mode displays a short summary such as `pacman(1200)`.
 
 ### Shell
-- **Toggle**: `show_shell`
-- **Layout field**: `shell`
+- **Module entry**: `shell`
 - **Flags**: `shell_path`, `shell_version`
 - **Data**: Active shell process. On Windows, respects PowerShell, cmd, and third-party shells.
-- **Notes**: Combine `shell_path=false` and `shell_version=false` for the cleanest output.
+- **Notes**: Disable both flags for the cleanest single-word shell output.
 
 ### Window Manager
-- **Toggle**: `show_wm`
-- **Layout field**: `wm`
-- **Flags**: None in `flags.ron`
+- **Module entry**: `wm`
+- **Flags**: None in the `flags` section.
 - **Data**: Currently running window manager, including Wayland compositors where detected.
-- **Notes**: Works best in graphical sessions.
+- **Notes**: Requires a graphical session; falls back gracefully otherwise.
 
 ### Desktop Environment
-- **Toggle**: `show_de`
-- **Layout field**: `de`
+- **Module entry**: `de`
 - **Flags**: `de_version`
 - **Data**: Desktop environment name and optional version.
 - **Notes**: Set `de_version=false` to avoid noise when the version cannot be detected.
 
-### WM Theme
-- **Toggle**: `show_wm_theme`
-- **Layout field**: `wm_theme`
-- **Flags**: None in `flags.ron`
-- **Data**: Reads WM theme when the compositor exposes it (commonly on GNOME/KDE).
-- **Notes**: Some environments may not export theme information.
-
 ### Kernel
-- **Toggle**: `show_kernel`
-- **Layout field**: `kernel`
-- **Flags**: None in `flags.ron`
+- **Module entry**: `kernel`
+- **Flags**: None in the `flags` section.
 - **Data**: Kernel or OS build string.
 - **Notes**: On Windows, shows the NT kernel version.
 
 ### CPU
-- **Toggle**: `show_cpu`
-- **Layout field**: `cpu`
+- **Module entry**: `cpu`
 - **Flags**: `cpu_brand`, `cpu_cores`, `cpu_frequency`, `cpu_speed`, `cpu_temp`, `cpu_show_temp`
 - **Data**: CPU vendor, model, clock speeds, core counts, and optional temperature.
 - **Notes**: Temperature collection depends on platform sensors; disable `cpu_show_temp` if sensors are unreliable.
 
 ### GPU
-- **Toggle**: `show_gpu`
-- **Layout field**: `gpu`
-- **Flags**: None in `flags.ron`
+- **Module entry**: `gpu`
+- **Flags**: None in the `flags` section.
 - **Data**: Active graphics adapter(s).
 - **Notes**: Multi-GPU systems are collapsed or listed individually depending on platform.
 
 ### Memory
-- **Toggle**: `show_memory`
-- **Layout field**: `memory`
+- **Module entry**: `memory`
 - **Flags**: `memory_percent`, `memory_unit`
 - **Data**: RAM usage, optionally with percentage.
 - **Notes**: `memory_unit` enforces consistent units across outputs.
 
 ### Disk Usage
-- **Toggle**: `show_disks`
-- **Layout field**: `disk`
+- **Module entry**: `disk`
 - **Flags**: `disk_display`, `disk_subtitle`
 - **Data**: Mounted filesystem usage.
 - **Notes**: `infobar` and `barinfo` draw textual bars for a quick overview.
 
 ### Resolution
-- **Toggle**: `show_resolution`
-- **Layout field**: `resolution`
+- **Module entry**: `resolution`
 - **Flags**: `refresh_rate`
 - **Data**: Connected monitor resolutions, optionally including refresh rate when supported.
 - **Notes**: Ideal for showcasing multi-monitor setups.
 
 ### Theme
-- **Toggle**: `show_theme`
-- **Layout field**: `theme`
-- **Flags**: None in `flags.ron`
+- **Module entry**: `theme`
+- **Flags**: None in the `flags` section.
 - **Data**: GTK/Qt theme names when available.
 - **Notes**: Falls back silently if the theme cannot be detected.
 
 ### Battery
-- **Toggle**: `show_battery`
-- **Layout field**: `battery`
+- **Module entry**: `battery`
 - **Flags**: `battery_display`
 - **Data**: Battery charge, status, and optionally bars.
-- **Notes**: Desktop users can disable the block entirely to avoid empty placeholders.
+- **Notes**: Desktop users can remove the module entirely to avoid empty placeholders.
 
 ### Now Playing
-- **Toggle**: `show_song`
-- **Layout field**: `song`
-- **Flags**: None in `flags.ron`
+- **Module entry**: `song`
+- **Flags**: None in the `flags` section.
 - **Data**: Integrates with common media players via MPRIS or platform APIs.
 - **Notes**: Appears only when playback is active and a song title is available.
 
 ### Terminal Color Swatch
-- **Toggle**: `show_terminal_colors`
-- **Layout field**: `colors`
+- **Module entry**: `colors`
 - **Flags**: `color_blocks`, `ascii_colors`
 - **Data**: Color palette preview showing up to 16 colors.
 - **Notes**: Customize `color_blocks` to change the glyph used in the swatch.
@@ -430,7 +420,7 @@ Combine with other tools:
 - `leenfetch --list-options` — Prints every configurable key along with short documentation.
 - `leenfetch --help` — Standard usage information.
 
-LeenFetch intentionally keeps the CLI small; the rich customization story lives in the `.ron` files.
+LeenFetch intentionally keeps the CLI small; the rich customization story lives inside `config.jsonc`.
 
 ### Exit Codes
 
@@ -446,16 +436,16 @@ LeenFetch thrives on personalization. Since configs are regular text files, you 
 ### Profiles & Version Control
 
 - Store multiple config sets under version control, e.g., `~/.config/leenfetch/profiles/`.
-- Symlink or copy the desired trio of `.ron` files before running LeenFetch.
+- Symlink or copy the desired `config.jsonc` before running LeenFetch.
 - For remote machines, keep configs in a dotfiles repository and bootstrap them with shell scripts.
 
 ### Theming Recipes
 
 Ideas to get you started:
-- **Minimal**: Disable ASCII art, keep only titles and distro with `print_layout.ron`.
+- **Minimal**: Disable ASCII art by piping input or using an empty custom ASCII, and keep only titles and distro within the `modules` array.
 - **Screenshots**: Enable ASCII art, color swatches, CPU, GPU, resolution, and theme. Stick to `memory_percent=false` for clean numbers.
 - **Monitoring**: Enable uptime, disks with `barinfo`, memory percent, and battery infobar.
-- **Music Showcase**: Turn on `show_song`, customize the label to `Now Playing`, and keep color blocks bright.
+- **Music Showcase**: Add the `song` module with a custom `key` like `Now Playing`, and keep color blocks bright.
 
 ---
 
@@ -467,7 +457,7 @@ LeenFetch plays nicely with automation:
 - Combine with cron or systemd timers to snapshot system info periodically.
 - Pair with screenshot tools to publish desktop showcase posts with consistent styling.
 
-When scripting, disable unnecessary blocks via `toggles.ron` to reduce noise and speed up execution even further.
+When scripting, trim the `modules` array to only the collectors you need to reduce noise and speed up execution even further.
 
 ---
 
@@ -476,15 +466,15 @@ When scripting, disable unnecessary blocks via `toggles.ron` to reduce noise and
 LeenFetch is optimized for speed, but you can fine-tune it:
 - Disable heavy collectors (package counts, now playing) if you prefer bare minimum output.
 - Keep ASCII art short to reduce terminal scrollback.
-- Monitor configuration parse errors: LeenFetch prints descriptive messages for invalid RON syntax, including line numbers.
-- When debugging, temporarily set `package_managers="off"` or `show_terminal_colors=false` to isolate problematic sections.
+- Monitor configuration parse errors: LeenFetch prints descriptive messages for invalid JSONC syntax, including line numbers.
+- When debugging, temporarily set `package_managers="off"` or remove the `colors` module to isolate problematic sections.
 
 ---
 
 ## Troubleshooting
 
 - **Tool fails to start**: Check terminal output for parse errors. The message includes file paths and line numbers.
-- **Missing blocks**: Ensure both the toggle and the layout entry are present.
+- **Missing blocks**: Make sure the module appears in `modules` and any related flag (like `package_managers`) isn't disabling the data.
 - **Wrong ASCII art**: Verify `ascii_distro` is spelled correctly or set it to `"auto"`.
 - **Incorrect colors**: Terminal themes can override ANSI colors; test in a default theme to confirm.
 - **Package count is zero**: The manager might not be supported on your platform yet. Contributions are welcome.
@@ -500,8 +490,8 @@ Deleting any config file forces LeenFetch to regenerate it on the next run, rest
 
 - **Does LeenFetch support macOS?** Not yet. macOS support is on the roadmap; community feedback speeds it up.
 - **Can I show multiple disks?** Yes. `disk_display` applies to every detected mount. Customize subtitles via `disk_subtitle`.
-- **How do I highlight GPU vendors?** Adjust the label in `print_layout.ron` or use the ASCII art colors to accent hardware lines.
-- **Is there a way to localize labels?** Absolutely. Set `label` in `print_layout.ron` to any text you like (ASCII recommended).
+- **How do I highlight GPU vendors?** Adjust the `key` in the `modules` array or use the ASCII art colors to accent hardware lines.
+- **Is there a way to localize labels?** Absolutely. Set the `key` field in the `modules` array to any text you like (ASCII recommended).
 - **Why is temperature missing?** Sensors may require elevated permissions or additional packages. Toggle `cpu_show_temp` off if temperatures are unavailable.
 
 ---
@@ -546,26 +536,29 @@ If you find LeenFetch valuable, consider supporting development:
 
 ## Appendix
 
-### Default Layout Example
+### Default Modules Example
 
-Below is a trimmed example of a default `print_layout.ron`. Your generated file includes inline comments for every entry.
+Below is a trimmed example of the default `modules` section. Your generated file includes inline comments for every entry.
 
-```ron
-[
-    (label: "", field: "ascii"),
-    (label: "", field: "titles"),
-    (label: "OS", field: "distro"),
-    (label: "Kernel", field: "kernel"),
-    (label: "Uptime", field: "uptime"),
-    (label: "Packages", field: "packages"),
-    (label: "Shell", field: "shell"),
-    (label: "CPU", field: "cpu"),
-    (label: "GPU", field: "gpu"),
-    (label: "Memory", field: "memory"),
-    (label: "Disk", field: "disk"),
-    (label: "Battery", field: "battery"),
-    (label: "", field: "colors"),
-]
+```jsonc
+{
+  "modules": [
+    "break",
+    { "type": "custom", "format": "== System ==" },
+    { "type": "titles", "key": "User" },
+    { "type": "distro", "key": "Distro" },
+    { "type": "kernel", "key": "Kernel" },
+    { "type": "uptime", "key": "Uptime" },
+    { "type": "packages", "key": "Packages" },
+    { "type": "shell", "key": "Shell" },
+    { "type": "cpu", "key": "CPU" },
+    { "type": "gpu", "key": "GPU" },
+    { "type": "memory", "key": "Memory" },
+    { "type": "disk", "key": "Disk" },
+    { "type": "battery", "key": "Battery" },
+    { "type": "colors", "key": "" }
+  ]
+}
 ```
 
 ### Color Index Reference
@@ -591,7 +584,7 @@ ANSI color indexes used in `ascii_colors`:
 ### Glossary
 
 - **Collector**: Module that queries the system for data (CPU info, disk stats, etc.).
-- **RON**: Rusty Object Notation, a human-friendly data format used for configuration.
+- **JSONC**: JSON with `//` comments, the format used for LeenFetch configuration.
 - **Block**: A single line or section in the LeenFetch output (CPU, Memory, etc.).
 - **Palette**: The set of colors used to render ASCII art and color swatches.
-- **Toggle**: A boolean switch in `toggles.ron` that enables or disables a block.
+- **Module entry**: A string or object in the `modules` array that controls which collector runs and how it is labeled.
