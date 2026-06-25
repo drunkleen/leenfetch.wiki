@@ -1,0 +1,90 @@
+# Configuration
+
+The configuration file uses JSON with comments (JSONC), so every option is documented inline.
+
+| OS | Path |
+|----|------|
+| Linux | `~/.config/leenfetch/config.jsonc` |
+| Windows | `C:\Users\<username>\AppData\Roaming\leenfetch\config.jsonc` |
+
+## flags section
+
+Controls display and formatting behavior.
+
+| Key | Values | Default | Description |
+|-----|--------|---------|-------------|
+| `ascii_distro` | `"auto"` or distro name | `"auto"` | ASCII art selection |
+| `ascii_colors` | `"distro"` or comma-separated color indices | `"distro"` | Color palette |
+| `custom_ascii_path` | `""` or file path | `""` | Custom ASCII art file |
+| `battery_display` | `"off"`, `"bar"`, `"infobar"`, `"barinfo"` | `"off"` | Battery meter style |
+| `color_blocks` | any string | `"●"` | Color preview character |
+| `cpu_brand` | `true`, `false` | `true` | Show CPU vendor name |
+| `cpu_cores` | `true`, `false` | `true` | Show core/thread counts |
+| `cpu_frequency` | `true`, `false` | `true` | Show CPU frequency |
+| `cpu_speed` | `true`, `false` | `true` | Show current CPU speed |
+| `cpu_temp` | `"C"`, `"F"` | `"C"` | Temperature unit |
+| `cpu_show_temp` | `true`, `false` | `false` | Toggle CPU temperature |
+| `de_version` | `true`, `false` | `true` | Show DE version |
+| `distro_display` | (see below) | `"name"` | OS detail level |
+| `disk_display` | `"info"`, `"percentage"`, `"infobar"`, `"barinfo"`, `"bar"` | `"info"` | Disk usage style |
+| `disk_subtitle` | `"name"`, `"dir"`, `"none"`, `"mount"` | `"dir"` | Disk label style |
+| `memory_percent` | `true`, `false` | `true` | Show memory percentage |
+| `memory_unit` | `"kib"`, `"mib"`, `"gib"` | `"mib"` | Memory unit |
+| `package_managers` | `"off"`, `"on"`, `"tiny"` | `"tiny"` | Package counter mode |
+| `shell_path` | `true`, `false` | `false` | Show full shell path |
+| `shell_version` | `true`, `false` | `true` | Show shell version |
+| `uptime_shorthand` | `"full"`, `"tiny"`, `"seconds"` | `"tiny"` | Uptime format |
+| `os_age_shorthand` | `"full"`, `"tiny"`, `"seconds"` | `"tiny"` | OS age format |
+
+**distro_display** values: `name`, `name_version`, `name_arch`, `name_model`, `name_model_version`, `name_model_arch`, `name_model_version_arch`.
+
+### Example
+
+```jsonc
+{
+  "flags": {
+    "uptime_shorthand": "tiny",
+    "cpu_show_temp": false,
+    "package_managers": "on"
+  }
+}
+```
+
+## modules section
+
+The `modules` array (also accepted as `layout`) controls the order and content of the output. Entries can be:
+
+- A **string** — a built-in module name or `"break"` for a blank line
+
+```jsonc
+{ "modules": ["break", "title", "distro", "cpu", "memory", "colors"] }
+```
+
+- An **object** — custom label or format
+
+```jsonc
+{ "modules": [
+    "break",
+    { "type": "title", "key": "User" },
+    { "type": "distro", "key": "OS" },
+    { "type": "custom", "format": "== System ==" }
+] }
+```
+
+Available module types: `title`, `distro`, `kernel`, `os_age`, `uptime`, `cpu`, `memory`, `gpu`, `disk`, `battery`, `shell`, `packages`, `de`, `wm`, `theme`, `song`, `colors`, `separator`, `custom`, `break`.
+
+## logo section
+
+Override the ASCII art source or padding:
+
+```jsonc
+{
+  "logo": {
+    "type": "file",
+    "source": "~/.config/leenfetch/branding/logo.txt",
+    "padding": { "top": 2, "right": 6, "left": 0 }
+  }
+}
+```
+
+If omitted, the auto-detected distro art is used.

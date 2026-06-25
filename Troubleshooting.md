@@ -1,0 +1,42 @@
+# Troubleshooting
+
+## Missing or Incorrect Data
+
+- **CPU model shows "Unknown"** — the system might not have a standard `/proc/cpuinfo`. ARM devices may report from device-tree instead, which is normal.
+- **GPU not detected** — ensure the appropriate drivers are installed. For Linux, `lspci` should show the hardware. For Windows, DirectX must be available.
+- **Package count is empty** — LeenFetch reads from system package databases. Ensure you have dpkg, pacman, or rpm installed as appropriate.
+- **Battery not showing** — only shown when a battery is detected. Desktop systems without batteries will not display this module.
+- **Shell not detected** — LeenFetch checks `$SHELL` environment variable and `/etc/passwd`. On Windows it checks the registry and process listing.
+
+## Config Parse Errors
+
+If your `config.jsonc` has a syntax error, LeenFetch falls back to built-in defaults and prints an error message. Check the file for:
+
+- Missing commas between key-value pairs
+- Trailing commas after the last entry
+- Unmatched braces or brackets
+- Missing quotes around string keys
+
+## SSH Connection Issues
+
+- Ensure `leenfetch` is installed on the remote host
+- Verify SSH authentication works independently (`ssh user@host`)
+- The remote `leenfetch` must be in `PATH` for the SSH user
+- Check that port forwarding or firewalls are not blocking the connection
+
+## Windows-Specific Issues
+
+- **Antivirus false positives** — LeenFetch is a read-only tool. If your AV flags it, add an exclusion for the binary.
+- **Terminal encoding** — Ensure your terminal supports UTF-8 for proper color block rendering.
+- **PowerShell execution policy** — If running the `.exe` from a script, you may need `Unrestricted` or `RemoteSigned` policy.
+
+## Permission Issues
+
+LeenFetch reads system files like `/proc/cpuinfo`, `/sys/class/dmi/id/`, and `/var/lib/dpkg/status`. These are typically world-readable. If any module shows missing data, check:
+
+```bash
+cat /proc/cpuinfo          # should show CPU info
+ls /sys/class/dmi/id/     # should list DMI data
+```
+
+If files are missing, your system may not expose them (containers, WSL, etc.).
