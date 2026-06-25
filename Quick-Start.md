@@ -1,6 +1,6 @@
 # Quick Start
 
-Run LeenFetch with no arguments:
+Run **leenfetch** with no arguments:
 
 ```bash
 leenfetch
@@ -10,7 +10,7 @@ This displays your system information with the auto-detected distribution ASCII 
 
 ## First Run
 
-On first run, LeenFetch creates a default configuration file:
+On first run, **leenfetch** creates a default configuration file:
 
 | OS | Config Path |
 |----|-------------|

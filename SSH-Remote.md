@@ -10,7 +10,7 @@ leenfetch --ssh user@server1 --ssh user@server2
 
 ## How It Works
 
-1. LeenFetch connects via your system SSH client
+1. **leenfetch** connects via your system SSH client
 2. Runs `leenfetch --format json` on the remote host
 3. Parses the JSON output
 4. Renders locally with the remote host's ASCII art and colors

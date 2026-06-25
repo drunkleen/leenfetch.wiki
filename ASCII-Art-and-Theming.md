@@ -2,7 +2,7 @@
 
 ## Built-in Distro Art
 
-LeenFetch ships with ASCII art for many distributions. The correct art is auto-detected from your OS release information.
+**leenfetch** ships with ASCII art for many distributions. The correct art is auto-detected from your OS release information.
 
 To manually select a distro art:
 

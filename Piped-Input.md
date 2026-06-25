@@ -1,6 +1,6 @@
 # Piped Input
 
-LeenFetch can use piped text as the ASCII logo:
+**leenfetch** can use piped text as the ASCII logo:
 
 ```bash
 echo "Rustacean" | leenfetch

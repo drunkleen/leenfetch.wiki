@@ -22,21 +22,26 @@ Controls display and formatting behavior.
 | `cpu_cores` | `true`, `false` | `true` | Show core/thread counts |
 | `cpu_frequency` | `true`, `false` | `true` | Show CPU frequency |
 | `cpu_speed` | `true`, `false` | `true` | Show current CPU speed |
-| `cpu_temp` | `"C"`, `"F"` | `"C"` | Temperature unit |
-| `cpu_show_temp` | `true`, `false` | `false` | Toggle CPU temperature |
+| `cpu_temp` | `"C"`, `"F"`, `"off"` | `"C"` | Temperature unit or off |
 | `de_version` | `true`, `false` | `true` | Show DE version |
-| `distro_display` | (see below) | `"name"` | OS detail level |
 | `disk_display` | `"info"`, `"percentage"`, `"infobar"`, `"barinfo"`, `"bar"` | `"info"` | Disk usage style |
+| `disk_percent` | `true`, `false` | `true` | Show disk percentage |
+| `disk_show` | `"/"` or comma-separated paths | `"/"` | Which disks to display |
 | `disk_subtitle` | `"name"`, `"dir"`, `"none"`, `"mount"` | `"dir"` | Disk label style |
+| `distro_shorthand` | (see below) | `"name"` | OS detail level |
+| `gpu_brand` | `true`, `false` | `true` | Show GPU vendor name |
+| `gpu_type` | `"all"`, `"dedicated"`, `"integrated"` | `"all"` | Which GPU to show |
+| `kernel_shorthand` | `true`, `false` | `true` | Shorten kernel output |
 | `memory_percent` | `true`, `false` | `true` | Show memory percentage |
 | `memory_unit` | `"kib"`, `"mib"`, `"gib"` | `"mib"` | Memory unit |
 | `package_managers` | `"off"`, `"on"`, `"tiny"` | `"tiny"` | Package counter mode |
 | `shell_path` | `true`, `false` | `false` | Show full shell path |
 | `shell_version` | `true`, `false` | `true` | Show shell version |
+| `speed_shorthand` | `true`, `false` | `false` | Show CPU speed without decimals |
 | `uptime_shorthand` | `"full"`, `"tiny"`, `"seconds"` | `"tiny"` | Uptime format |
 | `os_age_shorthand` | `"full"`, `"tiny"`, `"seconds"` | `"tiny"` | OS age format |
 
-**distro_display** values: `name`, `name_version`, `name_arch`, `name_model`, `name_model_version`, `name_model_arch`, `name_model_version_arch`.
+**distro_shorthand** values: `name`, `name_version`, `name_arch`, `name_model`, `name_model_version`, `name_model_arch`, `name_model_version_arch`.
 
 ### Example
 
@@ -44,7 +49,7 @@ Controls display and formatting behavior.
 {
   "flags": {
     "uptime_shorthand": "tiny",
-    "cpu_show_temp": false,
+    "cpu_temp": "C",
     "package_managers": "on"
   }
 }
