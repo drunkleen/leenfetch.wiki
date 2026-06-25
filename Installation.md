@@ -4,7 +4,7 @@
 
 **Linux:**
 ```bash
-curl -sSfL https://raw.githubusercontent.com/drunkleen/leenfetch/master/install.sh | sh
+curl -sSfL https://raw.githubusercontent.com/drunkleen/leenfetch/master/install.sh | sudo sh
 ```
 
 **Windows (PowerShell):**
