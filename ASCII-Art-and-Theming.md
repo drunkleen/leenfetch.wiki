@@ -4,6 +4,8 @@
 
 **leenfetch** ships with ASCII art for many distributions. The correct art is auto-detected from your OS release information.
 
+Over SSH, the remote machine's effective config decides which art and palette are used.
+
 To manually select a distro art:
 
 ```bash
@@ -49,3 +51,5 @@ Set `custom_ascii_path` to `""` or pipe an empty string to suppress the art:
 ```bash
 echo "" | leenfetch
 ```
+
+For SSH sessions, the remote config's `ascii_distro` and `ascii_colors` settings still apply, falling back to the remote built-in defaults if the config file is missing or invalid.

@@ -78,6 +78,8 @@ The `modules` array (also accepted as `layout`) controls the order and content o
 
 Available module types: `title`, `distro`, `kernel`, `os_age`, `uptime`, `cpu`, `memory`, `gpu`, `disk`, `battery`, `shell`, `packages`, `de`, `wm`, `theme`, `song`, `colors`, `separator`, `custom`, `break`.
 
+> SSH note: when using `--ssh`, leenfetch renders with the remote machine's effective config and layout. If the remote config file is missing or invalid, the remote built-in defaults are used.
+
 ## logo section
 
 Override the ASCII art source or padding:

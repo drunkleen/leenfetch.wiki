@@ -44,7 +44,7 @@ iwr https://raw.githubusercontent.com/drunkleen/leenfetch/master/install.ps1 | i
 - **Blazing fast** — written in Rust, parallel module collection via rayon
 - **Customizable** — single JSONC config file with inline comments
 - **Modular** — enable, disable, or reorder output modules freely
-- **SSH Remote Fetching** — query remote machines and render locally
+- **SSH Remote Fetching** — query remote machines and render with the remote config/layout
 - **JSON Output** — machine-readable output for scripting and dashboards
 - **Piped ASCII Art** — use any text as the logo
 - **Cross-Platform** — Linux (x86_64, ARM64) and Windows (x86_64)
@@ -60,7 +60,7 @@ iwr https://raw.githubusercontent.com/drunkleen/leenfetch/master/install.ps1 | i
 | [[Configuration]] | Config file location, flags reference, modules section, logo section |
 | [[CLI-Options]] | Complete list of command-line flags |
 | [[Output-Formats]] | Pretty and JSON output formats |
-| [[SSH-Remote]] | Fetching system info over SSH |
+| [[SSH-Remote]] | Fetching system info over SSH with remote config/layout |
 | [[Piped-Input]] | Using piped text as ASCII logo |
 | [[Module-Reference]] | All built-in modules and what they display |
 | [[ASCII-Art-and-Theming]] | Distro art, custom art, color palettes |

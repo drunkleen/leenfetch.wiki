@@ -23,6 +23,7 @@ If your `config.jsonc` has a syntax error, **leenfetch** falls back to built-in 
 - Verify SSH authentication works independently (`ssh user@host`)
 - The remote `leenfetch` must be in `PATH` for the SSH user
 - Check that port forwarding or firewalls are not blocking the connection
+- SSH rendering uses the remote machine's config and layout; if the remote config is missing or invalid, built-in defaults are used on the remote host
 
 ## Windows-Specific Issues
 

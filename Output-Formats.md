@@ -4,6 +4,8 @@
 
 Human-readable terminal output with ASCII art, color blocks, and aligned key-value pairs.
 
+When using `--ssh`, the remote machine's effective config controls the rendered layout, ASCII art, and colors.
+
 ```
        █████       DrunkLeen@myserver
       ███████      -----------------
@@ -23,6 +25,8 @@ Human-readable terminal output with ASCII art, color blocks, and aligned key-val
 ## JSON
 
 Machine-readable output for scripting, dashboards, or saving to files:
+
+With `--ssh`, JSON mode still prints the remote system data, while pretty rendering uses the remote machine's config/layout.
 
 ```bash
 leenfetch --format json

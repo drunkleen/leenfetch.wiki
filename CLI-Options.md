@@ -49,7 +49,7 @@ leenfetch --memory_percent true
 
 | Flag | Description |
 |------|-------------|
-| `--ssh <HOST>...` | Fetch info from remote host(s) via SSH |
+| `--ssh <HOST>...` | Fetch info from remote host(s) via SSH using the remote layout/config |
 | `--only <LIST>` | Show only these modules (comma-separated) |
 | `--hide <LIST>` | Hide these modules (comma-separated) |
 | `--disable <LIST>` | Alias for `--hide` |
