@@ -24,7 +24,7 @@ Controls display and formatting behavior.
 | `cpu_speed` | `true`, `false` | `true` | Show current CPU speed |
 | `cpu_temp` | `"C"`, `"F"`, `"off"` | `"C"` | Temperature unit or off |
 | `de_version` | `true`, `false` | `true` | Show DE version |
-| `disk_display` | `"info"`, `"percentage"`, `"infobar"`, `"barinfo"`, `"bar"` | `"info"` | Disk usage style |
+| `disk_display` | comma-separated `"info"`, `"percentage"`, `"bar"` | `"info"` | Disk usage style; order matters |
 | `disk_percent` | `true`, `false` | `true` | Show disk percentage |
 | `disk_show` | `"/"` or comma-separated paths | `"/"` | Which disks to display |
 | `disk_subtitle` | `"name"`, `"dir"`, `"none"`, `"mount"` | `"dir"` | Disk label style |

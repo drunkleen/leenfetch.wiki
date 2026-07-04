@@ -20,7 +20,7 @@ All configuration flags can also be set via the command line for temporary overr
 | `--custom_logo_path <PATH>` | Custom ASCII art or image file |
 | `--color_blocks <GLYPH>` | Color swatch character |
 | `--battery_display <MODE>` | Battery display mode |
-| `--disk_display <MODE>` | Disk display mode |
+| `--disk_display <MODE>` | Comma-separated `info`, `percentage`, `bar` parts |
 | `--disk_subtitle <MODE>` | Disk label style |
 | `--disk_percent <true\|false>` | Show disk percentage |
 | `--disk_show <PATH>` | Which disks to display (comma-separated) |
