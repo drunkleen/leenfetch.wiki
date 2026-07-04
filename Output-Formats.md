@@ -2,9 +2,9 @@
 
 ## Pretty (default)
 
-Human-readable terminal output with ASCII art, color blocks, and aligned key-value pairs.
+Human-readable terminal output with a logo, color blocks, and aligned key-value pairs.
 
-When using `--ssh`, the remote machine's effective config controls the rendered layout, ASCII art, and colors.
+When using `--ssh`, the remote machine's effective config controls the rendered layout, logo, and colors.
 
 ```
        █████       DrunkLeen@myserver

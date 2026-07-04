@@ -14,15 +14,15 @@ leenfetch --ascii_distro debian
 leenfetch --ascii_distro ubuntu
 ```
 
-## Custom ASCII Art
+## Custom Logo
 
-To use your own art:
+To use your own text logo or image:
 
-1. Save your ASCII art to a text file
+1. Save your text logo to a file or pick an image path
 2. Reference it in config or via CLI
 
 ```bash
-leenfetch --custom_ascii_path ~/my-art.txt
+leenfetch --custom_logo_path ~/my-art.txt
 ```
 
 Or in config:
@@ -30,10 +30,12 @@ Or in config:
 ```jsonc
 {
   "flags": {
-    "custom_ascii_path": "~/my-art.txt"
+    "custom_logo_path": "~/my-art.txt"
   }
 }
 ```
+
+If the path points to a PNG or JPEG, leenfetch renders it locally in supported terminals. Otherwise it falls back to the normal ASCII/logo renderer with a warning.
 
 ## Color Palettes
 
@@ -46,7 +48,7 @@ leenfetch --ascii_colors "1,2,3,4,5,6,7"
 
 ## Disabling ASCII Art
 
-Set `custom_ascii_path` to `""` or pipe an empty string to suppress the art:
+Set `custom_logo_path` to `""` or pipe an empty string to suppress the art:
 
 ```bash
 echo "" | leenfetch

@@ -17,6 +17,11 @@ If your `config.jsonc` has a syntax error, **leenfetch** falls back to built-in 
 - Unmatched braces or brackets
 - Missing quotes around string keys
 
+## Image Logo Issues
+
+- **Image does not render** — `custom_logo_path` image rendering is local-only and requires a kitty-compatible terminal. On unsupported terminals, leenfetch prints a warning and falls back to the normal ASCII/logo renderer.
+- **Wrong file type** — only PNG and JPEG files are treated as images; everything else is read as text.
+
 ## SSH Connection Issues
 
 - Ensure `leenfetch` is installed on the remote host

@@ -9,7 +9,7 @@ All configuration flags can also be set via the command line for temporary overr
 | `-v`, `--version` | Print version and exit |
 | `-h`, `--help` | Show help and exit |
 | `-l`, `--list-options` | List all config keys and values |
-| `-i`, `--init` | Create default config file |
+| `-i`, `--init` | Open the config chooser for a new config |
 | `-r`, `--reinit` | Delete and regenerate config file |
 | `--config <PATH>` | Use a custom config file |
 | `--no-config` | Ignore config files, use built-in defaults |
@@ -17,7 +17,7 @@ All configuration flags can also be set via the command line for temporary overr
 | `--print_config` | Print default config to stdout and exit |
 | `--ascii_distro <NAME>` | Override ASCII art distro |
 | `--ascii_colors <LIST>` | Override color palette |
-| `--custom_ascii_path <PATH>` | Custom ASCII art file |
+| `--custom_logo_path <PATH>` | Custom ASCII art or image file |
 | `--color_blocks <GLYPH>` | Color swatch character |
 | `--battery_display <MODE>` | Battery display mode |
 | `--disk_display <MODE>` | Disk display mode |

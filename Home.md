@@ -44,6 +44,7 @@ iwr https://raw.githubusercontent.com/drunkleen/leenfetch/master/install.ps1 | i
 - **Blazing fast** — written in Rust, parallel module collection via rayon
 - **Customizable** — single JSONC config file with inline comments
 - **Modular** — enable, disable, or reorder output modules freely
+- **Custom logos** — point `custom_logo_path` at text or image files
 - **SSH Remote Fetching** — query remote machines and render with the remote config/layout
 - **JSON Output** — machine-readable output for scripting and dashboards
 - **Piped ASCII Art** — use any text as the logo
@@ -57,12 +58,12 @@ iwr https://raw.githubusercontent.com/drunkleen/leenfetch/master/install.ps1 | i
 |------|-------------|
 | [[Installation]] | All install methods: AUR, Debian, RPM, Windows, crates.io, source, cross-compilation |
 | [[Quick-Start]] | First run, `--init`, `--reinit`, basic usage |
-| [[Configuration]] | Config file location, flags reference, modules section, logo section |
+| [[Configuration]] | Config file location, flags reference, modules section, logo override |
 | [[CLI-Options]] | Complete list of command-line flags |
 | [[Output-Formats]] | Pretty and JSON output formats |
 | [[SSH-Remote]] | Fetching system info over SSH with remote config/layout |
 | [[Piped-Input]] | Using piped text as ASCII logo |
 | [[Module-Reference]] | All built-in modules and what they display |
-| [[ASCII-Art-and-Theming]] | Distro art, custom art, color palettes |
+| [[ASCII-Art-and-Theming]] | Distro art, custom logos, color palettes |
 | [[Troubleshooting]] | Common issues and solutions |
 | [[Support]] | Community and financial support |

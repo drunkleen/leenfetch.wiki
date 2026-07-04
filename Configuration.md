@@ -15,7 +15,7 @@ Controls display and formatting behavior.
 |-----|--------|---------|-------------|
 | `ascii_distro` | `"auto"` or distro name | `"auto"` | ASCII art selection |
 | `ascii_colors` | `"distro"` or comma-separated color indices | `"distro"` | Color palette |
-| `custom_ascii_path` | `""` or file path | `""` | Custom ASCII art file |
+| `custom_logo_path` | `""` or file path | `""` | Custom ASCII art or image file |
 | `battery_display` | `"off"`, `"bar"`, `"infobar"`, `"barinfo"` | `"off"` | Battery meter style |
 | `color_blocks` | any string | `"●"` | Color preview character |
 | `cpu_brand` | `true`, `false` | `true` | Show CPU vendor name |
@@ -80,18 +80,20 @@ Available module types: `title`, `distro`, `kernel`, `os_age`, `uptime`, `cpu`, 
 
 > SSH note: when using `--ssh`, leenfetch renders with the remote machine's effective config and layout. If the remote config file is missing or invalid, the remote built-in defaults are used.
 
-## logo section
+## logo override
 
-Override the ASCII art source or padding:
+Set `custom_logo_path` to a text logo or an image file:
 
 ```jsonc
 {
-  "logo": {
-    "type": "file",
-    "source": "~/.config/leenfetch/branding/logo.txt",
-    "padding": { "top": 2, "right": 6, "left": 0 }
+  "flags": {
+    "custom_logo_path": "~/.config/leenfetch/branding/logo.txt"
   }
 }
 ```
+
+Image files render locally when the terminal supports kitty-style inline images. Otherwise leenfetch prints a warning and falls back to the normal ASCII/logo path.
+
+Over SSH, image logos are not transferred from the remote host; leenfetch falls back to the normal ASCII/logo path locally.
 
 If omitted, the auto-detected distro art is used.

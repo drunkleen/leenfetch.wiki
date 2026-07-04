@@ -12,4 +12,4 @@ More creative examples:
 fortune | cowsay | leenfetch
 ```
 
-When piped input is detected, it replaces both the auto-detected and configured ASCII art. The system information continues to display normally below the custom art.
+When piped input is detected, it replaces both the auto-detected and configured logo. The system information continues to display normally below the custom logo.
