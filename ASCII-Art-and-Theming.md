@@ -1,5 +1,3 @@
-# ASCII Art & Theming
-
 ## Built-in Distro Art
 
 **leenfetch** ships with ASCII art for many distributions. The correct art is auto-detected from your OS release information.
