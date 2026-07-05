@@ -1,4 +1,4 @@
-- [[leenfetch]]
+- [[Home]]
 - [[Installation]]
 - [[Quick-Start]]
 - [[Configuration]]
