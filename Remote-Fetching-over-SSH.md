@@ -1,5 +1,3 @@
-# Remote Fetching over SSH
-
 Fetch system info from remote machines and render it locally:
 
 ```bash
