@@ -1,5 +1,3 @@
-# Configuration
-
 The configuration file uses JSON with comments (JSONC), so every option is documented inline.
 
 | OS | Path |
