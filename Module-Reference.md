@@ -1,5 +1,3 @@
-# Module Reference
-
 | Module | Displays | Notes |
 |--------|----------|-------|
 | `title` | `user@hostname` | System hostname and current user |
