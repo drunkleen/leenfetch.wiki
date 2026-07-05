@@ -1,5 +1,3 @@
-# CLI Options
-
 All configuration flags can also be set via the command line for temporary overrides.
 
 ## Display & Formatting
