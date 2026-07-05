@@ -1,5 +1,3 @@
-# Output Formats
-
 ## Pretty (default)
 
 Human-readable terminal output with a logo, color blocks, and aligned key-value pairs.
@@ -7,19 +5,30 @@ Human-readable terminal output with a logo, color blocks, and aligned key-value 
 When using `--ssh`, the remote machine's effective config controls the rendered layout, logo, and colors.
 
 ```
-       █████       DrunkLeen@myserver
-      ███████      -----------------
-     ███   ███     OS: Ubuntu 24.04
-    ███████████    Kernel: 6.8.0-31-generic
-   ████████████    Uptime: 2 days, 14 hours
-  ███       ███    Packages: 1857 (dpkg)
- ███         ███   Shell: zsh 5.9
-█████       █████  Resolution: 1920x1080
-                    CPU: Intel i7-8550U (8)
-                    GPU: Intel UHD Graphics 620
-                    Memory: 7.4 GiB / 15.5 GiB
-                    Disk (/): 45G / 234G (19%)
-                    ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ●
+       _,met$$$$$gg.          ╭─────────────────────System─────────────────────╮
+    ,g$$$$$$$$$$$$$$$P.       │ ╭: anakin@100.108.204.22
+  ,g$$P"        """Y$$.".     │ ├: Debian GNU/Linux
+ ,$$P'              `$$$.     │ ├: 6.12.87+rpt-rpi-2712
+',$$P       ,ggs.     `$$b:   │ ├󰏖: 1221 (dpkg, rpm)
+`d$$'     ,$P"'   .    $$$    │ ├: zsh 5.9
+ $$P      d$'     ,    $$P    │ ╰: ●●●●●●●●
+ $$:      $$.   -    ,d$$'    ╰────────────────────────────────────────────────╯
+ $$;      Y$b._   _,d$P'      ╭────────────────────Hardware────────────────────╮
+ Y$$.    `.`"Y$$$$P"'         │ ╭: Raspberry Pi 5 Model B Rev 1.1
+ `$$b      "-.__              │ ├: Raspberry Pi 5 Model B Rev 1.1 (4) [37.0°C]
+  `Y$$                        │ ├: vc4-drm
+   `Y$$.                      │ ├: v3d [Integrated]
+     `$$b.                    │ ├󰋊: 110.4G / 233.2G
+       `Y$$b.                 │ ╰: 2435.7MiB / 16219.0MiB (15%)
+          `"Y$b._             ╰────────────────────────────────────────────────╯
+              `""             ╭───────────────────Age/Uptime───────────────────╮
+                              │ ╭󱦟 OS Age 365 days
+                              │ ╰󱫐 Uptime 1d 23h 11m
+                              ╰────────────────────────────────────────────────╯
+                              
+                              
+                              
+                              
 ```
 
 ## JSON
