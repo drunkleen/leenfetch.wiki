@@ -4,7 +4,7 @@
 - [[Configuration]]
 - [[CLI-Options]]
 - [[Output-Formats]]
-- [[SSH-Remote]]
+- [[Remote-Fetching-over-SSH]]
 - [[Piped-Input]]
 - [[Module-Reference]]
 - [[ASCII-Art-and-Theming]]
