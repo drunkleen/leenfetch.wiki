@@ -1,5 +1,3 @@
-# Piped Input
-
 **leenfetch** can use piped text as the ASCII logo:
 
 ```bash
