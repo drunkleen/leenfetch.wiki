@@ -1,5 +1,3 @@
-# Quick Start
-
 Run **leenfetch** with no arguments:
 
 ```bash
