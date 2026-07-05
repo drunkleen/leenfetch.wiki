@@ -9,7 +9,7 @@ curl -sSfL https://raw.githubusercontent.com/drunkleen/leenfetch/master/install.
 
 **Windows (PowerShell):**
 ```powershell
-iwr https://raw.githubusercontent.com/drunkleen/leenfetch/master/install.ps1 | iex
+iex (iwr https://raw.githubusercontent.com/drunkleen/leenfetch/master/install.ps1).Content; Install-Leenfetch -Update
 ```
 
 The quick install scripts detect your distro, architecture, and glibc version automatically. For systems with glibc < 2.39, the script falls back to the fully static musl binary.
