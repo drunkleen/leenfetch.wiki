@@ -1,5 +1,3 @@
-# Troubleshooting
-
 ## Missing or Incorrect Data
 
 - **CPU model shows "Unknown"** — the system might not have a standard `/proc/cpuinfo`. ARM devices may report from device-tree instead, which is normal.
