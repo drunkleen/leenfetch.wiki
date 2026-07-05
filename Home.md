@@ -22,19 +22,21 @@ curl -sSfL https://raw.githubusercontent.com/drunkleen/leenfetch/master/install.
 
 **Windows (PowerShell):**
 ```powershell
-iwr https://raw.githubusercontent.com/drunkleen/leenfetch/master/install.ps1 | iex
+iex (iwr https://raw.githubusercontent.com/drunkleen/leenfetch/master/install.ps1).Content; Install-Leenfetch
 ```
 
 > See the [[Installation]] page for manual install methods on Arch/Debian/RPM/Windows, building from source, and cross-compilation.
 
 ## Update
 
+**Linux:**
 ```bash
-# Linux
 curl -sSfL https://raw.githubusercontent.com/drunkleen/leenfetch/master/install.sh | sudo sh -s -- --update
+```
 
-# Windows
-iwr https://raw.githubusercontent.com/drunkleen/leenfetch/master/install.ps1 | iex; Install-leenfetch -Update
+**Windows (PowerShell):**
+```powershell
+iex (iwr https://raw.githubusercontent.com/drunkleen/leenfetch/master/install.ps1).Content; Install-Leenfetch -Update
 ```
 
 ---
