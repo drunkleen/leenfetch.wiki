@@ -18,6 +18,8 @@ If your `config.jsonc` has a syntax error, **leenfetch** falls back to built-in 
 ## Image Logo Issues
 
 - **Image does not render** — `custom_logo_path` image rendering is local-only and requires a kitty-compatible terminal. On unsupported terminals, leenfetch prints a warning and falls back to the normal ASCII/logo renderer.
+- **Image looks too small or leaves a gap** — lower `logo_scale` values shrink the image logo and the info column follows the rendered width. Raise `logo_scale` if you want a larger logo, up to the built-in cap.
+- **Piped logo not showing** — piped input wins over `custom_logo_path` and `ascii_distro`. If you expected the pipe to appear, make sure stdin is actually being passed through the command pipeline.
 - **Wrong file type** — only PNG and JPEG files are treated as images; everything else is read as text.
 
 ## SSH Connection Issues

@@ -14,6 +14,7 @@ Controls display and formatting behavior.
 | `ascii_distro` | `"auto"` or distro name | `"auto"` | ASCII art selection |
 | `ascii_colors` | `"distro"` or comma-separated color indices | `"distro"` | Color palette |
 | `custom_logo_path` | `""` or file path | `""` | Custom ASCII art or image file |
+| `logo_scale` | positive float | `1.0` | Scale factor for image logos (capped to a terminal-friendly max) |
 | `battery_display` | `"off"`, `"bar"`, `"infobar"`, `"barinfo"` | `"off"` | Battery meter style |
 | `color_blocks` | any string | `"●"` | Color preview character |
 | `cpu_brand` | `true`, `false` | `true` | Show CPU vendor name |
@@ -91,6 +92,10 @@ Set `custom_logo_path` to a text logo or an image file:
 ```
 
 Image files render locally when the terminal supports kitty-style inline images. Otherwise leenfetch prints a warning and falls back to the normal ASCII/logo path.
+
+Smaller `logo_scale` values shrink the inline image and the info column follows the rendered logo width. The image is also capped to a terminal-friendly maximum size.
+
+Piped input overrides this logo override path entirely: pipe input wins over CLI flags, and CLI flags win over the JSONC config.
 
 Over SSH, image logos are not transferred from the remote host; leenfetch falls back to the normal ASCII/logo path locally.
 

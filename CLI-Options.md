@@ -16,6 +16,7 @@ All configuration flags can also be set via the command line for temporary overr
 | `--ascii_distro <NAME>` | Override ASCII art distro |
 | `--ascii_colors <LIST>` | Override color palette |
 | `--custom_logo_path <PATH>` | Custom ASCII art or image file |
+| `--logo_scale <FLOAT>` | Scale image logos (1.0 = original size, capped to a terminal-friendly max) |
 | `--color_blocks <GLYPH>` | Color swatch character |
 | `--battery_display <MODE>` | Battery display mode |
 | `--disk_display <MODE>` | Comma-separated `info`, `percentage`, `bar` parts |

@@ -10,4 +10,5 @@ More creative examples:
 fortune | cowsay | leenfetch
 ```
 
-When piped input is detected, it replaces both the auto-detected and configured logo. The system information continues to display normally below the custom logo.
+When piped input is detected, it replaces both the auto-detected and configured logo, including any `custom_logo_path` set in config or via CLI. Pipe input has the highest priority: pipe -> flags -> config. The system information continues to display normally below the custom logo.
+

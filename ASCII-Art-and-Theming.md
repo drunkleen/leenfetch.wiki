@@ -35,6 +35,10 @@ Or in config:
 
 If the path points to a PNG or JPEG, leenfetch renders it locally in supported terminals. Otherwise it falls back to the normal ASCII/logo renderer with a warning.
 
+Set `logo_scale` in config to resize image logos. `1.0` keeps the original size. Smaller values shrink the logo and the info column stays aligned to the rendered width. Image logos are capped to a terminal-friendly maximum size.
+
+If you pipe text into leenfetch, the piped logo takes priority over both `custom_logo_path` and `ascii_distro`.
+
 ## Color Palettes
 
 Colors can be set to match the distro or custom indices:

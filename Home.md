@@ -44,10 +44,10 @@ iex (iwr https://raw.githubusercontent.com/drunkleen/leenfetch/master/install.ps
 - **Blazing fast** — written in Rust, parallel module collection via rayon
 - **Customizable** — single JSONC config file with inline comments
 - **Modular** — enable, disable, or reorder output modules freely
-- **Custom logos** — point `custom_logo_path` at text or image files
+- **Custom logos** — point `custom_logo_path` at text or image files; image logos support `logo_scale` and a terminal-friendly size cap
 - **SSH Remote Fetching** — query remote machines and render with the remote config/layout
 - **JSON Output** — machine-readable output for scripting and dashboards
-- **Piped ASCII Art** — use any text as the logo
+- **Piped ASCII Art** — use any text as the logo; piped input overrides configured logos
 - **Cross-Platform** — Linux (x86_64, ARM64) and Windows (x86_64)
 
 ---
