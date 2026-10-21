@@ -18,7 +18,7 @@ Controls display and formatting behavior.
 | `battery_display` | `"off"`, `"bar"`, `"infobar"`, `"barinfo"` | `"off"` | Battery meter style |
 | `color_blocks` | any string | `"●"` | Color preview character |
 | `cpu_brand` | `true`, `false` | `true` | Show CPU vendor name |
-| `cpu_cores` | `true`, `false` | `true` | Show core/thread counts |
+| `cpu_cores` | `"full"`, `"core"`, `"thread"`, `"off"` | `"full"` | Show both physical core and logical thread counts, only cores, only threads, or neither |
 | `cpu_frequency` | `true`, `false` | `true` | Show CPU frequency |
 | `cpu_speed` | `true`, `false` | `true` | Show current CPU speed |
 | `cpu_temp` | `"C"`, `"F"`, `"off"` | `"C"` | Temperature unit or off |
@@ -28,7 +28,7 @@ Controls display and formatting behavior.
 | `disk_show` | `"/"` or comma-separated paths | `"/"` | Which disks to display |
 | `disk_subtitle` | `"name"`, `"dir"`, `"none"`, `"mount"` | `"dir"` | Disk label style |
 | `distro_shorthand` | (see below) | `"name"` | OS detail level |
-| `gpu_brand` | `true`, `false` | `true` | Show GPU vendor name |
+| `gpu_brand` | `"full"`, `"short"`, `"off"` | `"full"` | Format AMD and NVIDIA vendor names, abbreviate them, or hide the vendor prefix |
 | `gpu_type` | `"all"`, `"dedicated"`, `"integrated"` | `"all"` | Which GPU to show |
 | `kernel_shorthand` | `true`, `false` | `true` | Shorten kernel output |
 | `memory_percent` | `true`, `false` | `true` | Show memory percentage |
@@ -49,10 +49,14 @@ Controls display and formatting behavior.
   "flags": {
     "uptime_shorthand": "tiny",
     "cpu_temp": "C",
+    "cpu_cores": "full",
+    "gpu_brand": "short",
     "package_managers": "on"
   }
 }
 ```
+
+> **1.4.3 migration:** replace boolean `cpu_cores` and `gpu_brand` values with one of the string values listed above.
 
 ## modules section
 

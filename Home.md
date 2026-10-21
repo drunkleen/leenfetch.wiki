@@ -48,6 +48,7 @@ iex (iwr https://raw.githubusercontent.com/drunkleen/leenfetch/master/install.ps
 - **SSH Remote Fetching** — query remote machines and render with the remote config/layout
 - **JSON Output** — machine-readable output for scripting and dashboards
 - **Piped ASCII Art** — use any text as the logo; piped input overrides configured logos
+- **Hardware labels** — choose CPU core/thread detail and full, short, or hidden AMD/NVIDIA GPU vendor labels
 - **Cross-Platform** — Linux (x86_64, ARM64) and Windows (x86_64)
 
 ---

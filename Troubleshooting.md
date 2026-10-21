@@ -15,6 +15,13 @@ If your `config.jsonc` has a syntax error, **leenfetch** falls back to built-in 
 - Unmatched braces or brackets
 - Missing quotes around string keys
 
+For 1.4.3, `cpu_cores` and `gpu_brand` use strings rather than booleans:
+
+```jsonc
+"cpu_cores": "full", // "full", "core", "thread", "off"
+"gpu_brand": "short" // "full", "short", "off"
+```
+
 ## Image Logo Issues
 
 - **Image does not render** — `custom_logo_path` image rendering is local-only and requires a kitty-compatible terminal. On unsupported terminals, leenfetch prints a warning and falls back to the normal ASCII/logo renderer.

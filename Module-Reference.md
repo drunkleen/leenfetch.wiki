@@ -5,9 +5,9 @@
 | `kernel` | Kernel version | Linux: `/proc/sys/kernel/...`, Windows: registry |
 | `os_age` | Time since OS installation | |
 | `uptime` | System uptime | |
-| `cpu` | Model, cores, frequency, speed, temperature | Sanitizes model names, detects integrated GPU |
+| `cpu` | Model, physical cores, logical threads, frequency, speed, temperature | `cpu_cores` controls core/thread output |
 | `memory` | Total, used, percentage | Supports kiB/miB/GiB units |
-| `gpu` | Graphics card model and driver | Linux: sysfs, Windows: setupapi |
+| `gpu` | Graphics card model and driver | `gpu_brand` formats AMD/NVIDIA vendor labels; Linux: sysfs, Windows: setupapi |
 | `disk` | Mount points, usage, percentage | Multi-mount support |
 | `battery` | Charge level and status | Bar/infobar styles |
 | `shell` | Shell name, path, version | |

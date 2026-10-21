@@ -29,7 +29,7 @@ All configuration flags can also be set via the command line for temporary overr
 | `--os_age_shorthand <MODE>` | OS install age shorthand |
 | `--distro_shorthand <MODE>` | OS detail level |
 | `--cpu_temp <UNIT>` | CPU temperature unit (C, F, off) |
-| `--gpu_brand <true\|false>` | Show/hide GPU vendor name |
+| `--cpu_cores <MODE>` | CPU count display: `full`, `core`, `thread`, or `off` |
 | `--gpu_type <TYPE>` | Which GPU to show (all, dedicated, integrated) |
 | `--kernel_shorthand <true\|false>` | Shorten kernel output |
 | `--speed_shorthand <true\|false>` | Show CPU speed without decimals |
